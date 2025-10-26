@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScholarTrack - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>ScholarTrack</h1>
+        <nav>
+            <span id="user-welcome">Welcome, User!</span>
+            <button id="logout-btn" class="btn-secondary">Logout</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Student Dashboard -->
+        <div id="student-dashboard" class="dashboard-section">
+            <div class="dashboard-header">
+                <h2>Student Dashboard</h2>
+                <button id="new-application-btn" class="btn-primary">New Scholarship Application</button>
+            </div>
+
+            <!-- Application Form (Initially Hidden) -->
+            <div id="application-form-section" class="form-section" style="display: none;">
+                <h3>Apply for Scholarship</h3>
+                <form id="scholarship-application-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="scholarship-name">Scholarship Name:</label>
+                            <select id="scholarship-name" required>
+                                <option value="">Select Scholarship</option>
+                                <option value="merit-cum-means">Merit-cum-Means Scholarship</option>
+                                <option value="national-means">National Means-cum-Merit Scholarship</option>
+                                <option value="post-matric">Post Matric Scholarship</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tenth-percentage">10th Percentage:</label>
+                            <input type="number" id="tenth-percentage" step="0.01" min="0" max="100" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inter-percentage">Intermediate Percentage:</label>
+                            <input type="number" id="inter-percentage" step="0.01" min="0" max="100" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="current-course">Current Course:</label>
+                            <input type="text" id="current-course" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="family-income">Annual Family Income (₹):</label>
+                            <input type="number" id="family-income" required>
+                        </div>
+                    </div>
+
+                    <h4>Upload Documents</h4>
+                    <div class="document-uploads">
+                        <div class="upload-group">
+                            <label for="tenth-marksheet">10th Marksheet:</label>
+                            <input type="file" id="tenth-marksheet" accept=".pdf,.jpg,.png" required>
+                        </div>
+                        <div class="upload-group">
+                            <label for="inter-marksheet">Intermediate Marksheet:</label>
+                            <input type="file" id="inter-marksheet" accept=".pdf,.jpg,.png" required>
+                        </div>
+                        <div class="upload-group">
+                            <label for="income-certificate">Income Certificate:</label>
+                            <input type="file" id="income-certificate" accept=".pdf,.jpg,.png" required>
+                        </div>
+                        <div class="upload-group">
+                            <label for="aadhaar-card">Aadhaar Card:</label>
+                            <input type="file" id="aadhaar-card" accept=".pdf,.jpg,.png" required>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Submit Application</button>
+                        <button type="button" id="cancel-application" class="btn-secondary">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- My Applications -->
+            <div id="my-applications-section">
+                <h3>My Applications</h3>
+                <div id="applications-list" class="applications-container">
+                    <!-- Applications will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="admin-dashboard" class="dashboard-section" style="display: none;">
+            <div class="dashboard-header">
+                <h2>Admin Dashboard</h2>
+            </div>
+
+            <!-- Applications Management -->
+            <div id="admin-applications">
+                <h3>All Scholarship Applications</h3>
+                <div class="filter-controls">
+                    <select id="status-filter">
+                        <option value="all">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="approved">Approved</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                    <input type="text" id="admin-search" placeholder="Search by student name...">
+                </div>
+                
+                <div id="admin-applications-list" class="applications-container">
+                    <!-- Applications will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Application Detail Modal -->
+    <div id="application-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-body">
+                <!-- Application details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
